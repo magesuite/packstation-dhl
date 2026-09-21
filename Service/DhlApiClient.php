@@ -6,8 +6,7 @@ namespace MageSuite\PackstationDhl\Service;
 
 class DhlApiClient
 {
-    public const API_ENDPOINT_SANDBOX = 'https://api-sandbox.dhl.com/location-finder/v1';
-    public const API_ENDPOINT_LIVE = 'https://api.dhl.com/location-finder/v1';
+    public const API_ENDPOINT = 'https://api.dhl.com/location-finder/v1';
     public const API_METHOD_FIND_BY_ADDRESS = 'find-by-address';
 
     public const TIMEOUT = 30;
@@ -30,17 +29,11 @@ class DhlApiClient
         $this->serializer = $serializer;
     }
 
-    /**
-     * @throws \MageSuite\PackstationDhl\Exception\ApiException
-     */
     public function getPackstationsByAddress(array $data): array
     {
         return $this->sendRequest(self::API_METHOD_FIND_BY_ADDRESS, $data);
     }
 
-    /**
-     * @throws \MageSuite\PackstationDhl\Exception\ApiException
-     */
     protected function sendRequest(string $method, array $data): array
     {
         $apiKey = $this->configuration->getApiKey();
@@ -76,19 +69,10 @@ class DhlApiClient
     {
         return sprintf(
             '%s/%s?%s',
-            $this->getApiEndpoint(),
+            self::API_ENDPOINT,
             $method,
             http_build_query($data)
         );
-    }
-
-    protected function getApiEndpoint(): string
-    {
-        if ($this->configuration->getMode() == \MageSuite\PackstationDhl\Model\Config\Source\Mode::MODE_LIVE) {
-            return self::API_ENDPOINT_LIVE;
-        }
-
-        return self::API_ENDPOINT_SANDBOX;
     }
 
     protected function logRequest(string $method, array $data, int $status, string $result): void // phpcs:ignore

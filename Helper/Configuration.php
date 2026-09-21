@@ -7,7 +7,6 @@ namespace MageSuite\PackstationDhl\Helper;
 class Configuration
 {
     public const XML_PATH_CARRIERS_DHL_PACKSTATION_ACTIVE = 'carriers/dhl_packstation/active';
-    public const XML_PATH_CARRIERS_DHL_PACKSTATION_MODE = 'carriers/dhl_packstation/mode';
     public const XML_PATH_CARRIERS_DHL_PACKSTATION_API_KEY = 'carriers/dhl_packstation/api_key';
     public const XML_PATH_CARRIERS_DHL_PACKSTATION_COUNTRY_CODE = 'carriers/dhl_packstation/country_code';
     public const XML_PATH_CARRIERS_DHL_PACKSTATION_DEBUG = 'carriers/dhl_packstation/debug';
@@ -22,11 +21,6 @@ class Configuration
     public function isEnabled(?int $storeId = null): bool
     {
         return $this->scopeConfig->isSetFlag(self::XML_PATH_CARRIERS_DHL_PACKSTATION_ACTIVE, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
-    }
-
-    public function getMode(?int $storeId = null): string
-    {
-        return $this->scopeConfig->getValue(self::XML_PATH_CARRIERS_DHL_PACKSTATION_MODE, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
     }
 
     public function getApiKey(?int $storeId = null): ?string
