@@ -69,10 +69,12 @@ define([
 
                 if (!isSelected && this.storedShippingAddress) {
                     selectShippingAddress(this.storedShippingAddress);
-                } else {
-                    if (['customer-address', 'new-customer-address'].includes(quote.shippingAddress().getType())) {
-                        this.storedShippingAddress = quote.shippingAddress();
-                    }
+
+                    return;
+                }
+
+                if (this.isCustomerAddress(quote.shippingAddress())) {
+                    this.storedShippingAddress = quote.shippingAddress();
                 }
             }, this);
             this.preselectLocation();
@@ -175,6 +177,10 @@ define([
          * @returns void
          */
         convertAddressType: function(shippingAddress) {
+            if (!shippingAddress) {
+                return;
+            }
+
             if (
                 !this.isPackstationAddress(shippingAddress) &&
                 this.isPackstationSelected()
@@ -226,6 +232,11 @@ define([
             }
 
             shippingAddress = quote.shippingAddress();
+
+            if (!shippingAddress) {
+                return;
+            }
+
             customAttributes = shippingAddress.customAttributes || [];
             selectedPackstationId = _.findWhere(customAttributes, {
                 attribute_code: 'packstation_id',
@@ -258,7 +269,20 @@ define([
          * @returns {Boolean}
          */
         isPackstationAddress: function(address) {
-            return address.getType() === 'packstation-address';
+            return Boolean(address) && address.getType() === 'packstation-address';
+        },
+
+        /**
+         * @param {Object} address
+         * @returns {Boolean}
+         */
+        isCustomerAddress: function(address) {
+            return (
+                Boolean(address) &&
+                ['customer-address', 'new-customer-address'].includes(
+                    address.getType()
+                )
+            );
         },
     });
 });
